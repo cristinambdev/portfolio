@@ -3,6 +3,25 @@ import type { Project } from "../types";
 
 export const projectsData: Project[] = [
   {
+    title: "Trisco",
+    description:
+      "An AI-assisted tool that helps teachers adapt texts for grade E under Sweden’s Lgr22 and Gy25 curricula. It creates printable reading worksheets with glossaries, comprehension questions, and sentence starters.",
+    techStacks: ["React", "TypeScript", "Python", "FastAPI", "Gemini API"],
+    isFeatured: true,
+    links: [
+      {
+        label: "Source code",
+        url: "https://github.com/cristinambdev/trisco",
+        icon: <FaGithub size={20} />,
+      },
+      {
+        label: "Live",
+        url: "https://trisco-edu.vercel.app/",
+        icon: <FaExternalLinkAlt size={18} />,
+      },
+    ],
+  },
+  {
     title: "crismbdev",
     description:
       "A personal developer portfolio. Built with a strict TypeScript architecture, custom Tailwind CSS animations, and reusable component patterns.",
