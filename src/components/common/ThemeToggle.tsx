@@ -1,26 +1,28 @@
-import { useEffect, useState } from "react";
+/** Keeps the theme toggle and the page's color scheme in sync. */
+import { useLayoutEffect, useState } from "react";
 import { IoSunnyOutline, IoMoonOutline } from "react-icons/io5";
 
+/** A saved choice takes precedence over the system preference on first render. */
+function getInitialDarkMode() {
+  const storedTheme = localStorage.getItem("theme");
+  return storedTheme === "dark" ||
+    (!storedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+
+/** Lets visitors override the system color scheme and remember their choice. */
 export default function ThemeToggle() {
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
+  const [isDarkMode, setIsDarkMode] = useState(getInitialDarkMode);
 
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (storedTheme === "dark" || (!storedTheme && systemPrefersDark)) {
-      setIsDarkMode(true);
-      document.documentElement.classList.add("dark");
-    } else {
-      setIsDarkMode(false);
-      document.documentElement.classList.remove("dark");
-    }
-  }, []);
+  // Apply the page theme before the browser paints the matching toggle state.
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("dark", isDarkMode);
+  }, [isDarkMode]);
 
+  /** Persist explicit choices so they still win on the next visit. */
   const toggleTheme = () => {
     const nextIsDarkMode = !isDarkMode;
     localStorage.setItem("theme", nextIsDarkMode ? "dark" : "light");
     setIsDarkMode(nextIsDarkMode);
-    document.documentElement.classList.toggle("dark", nextIsDarkMode);
   };
 
   return (
