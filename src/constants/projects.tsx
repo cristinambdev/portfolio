@@ -62,7 +62,7 @@ export const projectsData: Project[] = [
       },
       {
         label: "Live",
-        url: "https://roddamvp.netlify.app",
+        url: "https://rodda-event.onrender.com/",
         icon: <FaExternalLinkAlt size={18} />,
       },
     ],
